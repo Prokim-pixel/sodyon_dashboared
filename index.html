@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>소디온 네이버 스마트스토어 광고 성과 대시보드</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar" aria-label="소디온 광고 성과 메뉴">
+        <a class="brand-card" href="#overview">
+          <span class="brand-mark">S</span>
+          <span>
+            <strong>소디온</strong>
+            <small>자사몰 · 네이버 스마트스토어 관제</small>
+          </span>
+        </a>
+        <nav aria-label="분석 섹션">
+          <a href="#overview" class="active">성과 요약</a>
+          <a href="#owned">판매채널</a>
+          <a href="#channels">유입 기여도</a>
+          <a href="#placements">광고 영역</a>
+          <a href="#keywords">키워드 성과</a>
+          <a href="#bids">입찰·순위</a>
+          <a href="#competitors">경쟁 DA</a>
+          <a href="#diagnosis">진단</a>
+          <a href="#api">API 연동</a>
+        </nav>
+        <section class="sidebar-panel">
+          <span>리포트 기준</span>
+          <strong id="report-range">-</strong>
+          <p>자사몰, 스마트스토어, 네이버 광고, 메타/네이버 DA 소재 모니터링 통합</p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <header id="overview" class="hero">
+          <div>
+            <p class="eyebrow">SODION · REAL-TIME COMMERCE PERFORMANCE ROOM</p>
+            <h1>소디온 광고 유입·입찰·경쟁 소재 관제 대시보드</h1>
+            <p class="intro">
+              자사몰과 네이버 스마트스토어의 광고 유입 기여도, 지면별 광고 성과, 키워드 입찰가와 노출 순위, 경쟁 브랜드 DA 소재 변화를 한 화면에서 확인합니다.
+            </p>
+            <div class="link-row" aria-label="소디온 판매 채널 링크">
+              <a href="https://hlbgenexmall.co.kr" target="_blank" rel="noreferrer">소디온 자사몰</a>
+              <a href="https://smartstore.naver.com/hlbgenex" target="_blank" rel="noreferrer">소디온 네이버 스토어</a>
+            </div>
+          </div>
+          <div class="sync-card" aria-live="polite">
+            <strong id="sync-label">연동 확인 중</strong>
+            <span id="sync-detail">데이터를 불러오는 중입니다.</span>
+          </div>
+        </header>
+
+        <section class="kpi-grid" aria-label="핵심 성과 지표" id="summary-cards"></section>
+        <section class="metric-strip" aria-label="광고 세부 지표" id="metric-cards"></section>
+
+        <section id="owned" class="section-block">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Owned Commerce Tracking</p>
+              <h2>판매채널별 실시간 유입 추적</h2>
+            </div>
+            <span class="pill" id="tracking-pulse">실시간 수집 대기</span>
+          </div>
+          <div id="owned-channel-cards" class="owned-grid"></div>
+        </section>
+
+        <section id="channels" class="split-section">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Attribution by Inflow Channel</p>
+                <h2>광고 유입 채널별 기여도</h2>
+              </div>
+              <select id="channel-metric" aria-label="채널 지표 선택">
+                <option value="revenue">전환 매출액</option>
+                <option value="clicks">클릭수</option>
+                <option value="conversions">전환수</option>
+                <option value="sessions">세션수</option>
+              </select>
+            </div>
+            <div id="channel-bars" class="bar-list"></div>
+          </article>
+
+          <article id="trend" class="panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Store Center Sales</p>
+                <h2>스토어센터 매출 흐름</h2>
+              </div>
+              <span class="pill">최근 14일</span>
+            </div>
+            <div class="chart-shell">
+              <svg id="sales-chart" role="img" aria-label="최근 일별 매출 흐름"></svg>
+            </div>
+          </article>
+        </section>
+
+        <section id="placements" class="section-block">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Ad Placement Dashboard</p>
+              <h2>광고 영역별 성과</h2>
+            </div>
+            <div class="legend">
+              <span><i class="good"></i>효율 유지</span>
+              <span><i class="watch"></i>조정 필요</span>
+              <span><i class="bad"></i>개선 우선</span>
+            </div>
+          </div>
+          <div id="placement-cards" class="placement-grid"></div>
+        </section>
+
+        <section id="keywords" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Keyword Performance</p>
+              <h2>키워드 성과 테이블</h2>
+            </div>
+            <div class="segmented" role="group" aria-label="키워드 보기 선택">
+              <button type="button" class="active" data-filter="all">전체</button>
+              <button type="button" data-filter="scale">확장</button>
+              <button type="button" data-filter="watch">관찰</button>
+              <button type="button" data-filter="bad">점검</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>키워드</th>
+                  <th>노출</th>
+                  <th>클릭</th>
+                  <th>소진비용</th>
+                  <th>전환수</th>
+                  <th>전환매출</th>
+                  <th>ROAS</th>
+                  <th>판단</th>
+                </tr>
+              </thead>
+              <tbody id="keyword-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="bids" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Live Bid & Rank Monitor</p>
+              <h2>키워드 입찰가·지면별 순위</h2>
+            </div>
+            <span class="pill" id="bid-updated-at">순위 갱신 대기</span>
+          </div>
+          <div class="table-wrap">
+            <table class="bid-table">
+              <thead>
+                <tr>
+                  <th>키워드</th>
+                  <th>권장 입찰가</th>
+                  <th>평균 CPC</th>
+                  <th>파워링크</th>
+                  <th>쇼핑검색</th>
+                  <th>네이버플러스</th>
+                  <th>경쟁 강도</th>
+                  <th>액션</th>
+                </tr>
+              </thead>
+              <tbody id="bid-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="competitors" class="section-block">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Competitor DA Creative Monitor</p>
+              <h2>경쟁사 메타·네이버 DA 소재</h2>
+            </div>
+            <span class="pill">뉴트리원 · 그레인온 · 이영애의건강미식</span>
+          </div>
+          <div id="competitor-cards" class="competitor-grid"></div>
+        </section>
+
+        <section id="diagnosis" class="split-section diagnosis">
+          <article class="panel">
+            <p class="eyebrow">Campaign Diagnosis</p>
+            <h2>운영 진단</h2>
+            <ul id="diagnosis-list" class="insight-list"></ul>
+          </article>
+          <article id="api" class="panel api-panel">
+            <p class="eyebrow">API Connection</p>
+            <h2>실시간 연동 상태</h2>
+            <div class="api-state">
+              <span id="api-dot"></span>
+              <strong id="api-title">연동 준비</strong>
+            </div>
+            <p id="api-copy">
+              자사몰 스크립트, 스마트스토어 성과, 네이버 검색광고, 메타 광고 라이브러리, 네이버 DA 모니터링 API를 서버에서 통합하면 이 화면이 자동 갱신됩니다.
+            </p>
+            <button id="reload-data" type="button">데이터 새로고침</button>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
