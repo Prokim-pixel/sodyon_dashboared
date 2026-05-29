@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>소디온 경쟁사 키워드 입찰 모니터</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./competitor-keywords.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <aside class="sidebar" aria-label="경쟁사 키워드 메뉴">
+        <a class="brand-card" href="./index.html">
+          <span class="brand-mark">S</span>
+          <span>
+            <strong>소디온</strong>
+            <small>경쟁 키워드 입찰 모니터</small>
+          </span>
+        </a>
+        <nav aria-label="경쟁 키워드 섹션">
+          <a href="./index.html">성과 대시보드</a>
+          <a href="#overview" class="active">요약</a>
+          <a href="#matrix">입찰 매트릭스</a>
+          <a href="#brand-detail">브랜드별 상세</a>
+          <a href="#opportunity">소디온 기회</a>
+          <a href="#api">연동 상태</a>
+        </nav>
+        <section class="sidebar-panel">
+          <span>관측 대상</span>
+          <strong>뉴트리원 · 그레인온 · 이영애의건강미식</strong>
+          <p>키워드, 지면, PC/MO 순위, 예상 입찰가를 분리해서 확인합니다.</p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <header id="overview" class="hero">
+          <div>
+            <p class="eyebrow">COMPETITOR KEYWORD BID ROOM</p>
+            <h1>경쟁사 키워드 입찰·노출 순위 모니터</h1>
+            <p class="intro">
+              경쟁 브랜드가 어떤 키워드에서 입찰가를 형성하고 어떤 지면에 노출되는지 확인하고, 소디온이 진입할 키워드와 지면 우선순위를 정리합니다.
+            </p>
+          </div>
+          <div class="sync-card">
+            <strong id="competitor-sync-label">수집 상태 확인 중</strong>
+            <span id="competitor-sync-detail">경쟁 키워드 데이터를 불러오는 중입니다.</span>
+          </div>
+        </header>
+
+        <section class="kpi-grid" id="competitor-summary"></section>
+
+        <section id="matrix" class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Bid Matrix</p>
+              <h2>경쟁사 키워드 입찰 매트릭스</h2>
+            </div>
+            <select id="competitor-brand-filter" aria-label="경쟁사 선택">
+              <option value="all">전체</option>
+              <option value="뉴트리원">뉴트리원</option>
+              <option value="그레인온">그레인온</option>
+              <option value="이영애의건강미식">이영애의건강미식</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="competitor-keyword-table">
+              <thead>
+                <tr>
+                  <th>경쟁사</th>
+                  <th>키워드</th>
+                  <th>키워드 유형</th>
+                  <th>지면</th>
+                  <th>PC 순위</th>
+                  <th>MO 순위</th>
+                  <th>예상 입찰가</th>
+                  <th>경쟁 강도</th>
+                  <th>소디온 액션</th>
+                </tr>
+              </thead>
+              <tbody id="competitor-matrix-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="brand-detail" class="section-block">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Brand Detail</p>
+              <h2>브랜드별 세팅 키워드 상세</h2>
+            </div>
+            <span class="pill">브랜드/일반/확장 분리</span>
+          </div>
+          <div id="brand-keyword-cards" class="competitor-keyword-grid"></div>
+        </section>
+
+        <section id="opportunity" class="section-block">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Sodion Opportunity</p>
+              <h2>소디온 진입 추천 키워드·지면</h2>
+            </div>
+            <span class="pill">ROAS 280% 기준</span>
+          </div>
+          <div id="opportunity-cards" class="strategy-grid"></div>
+        </section>
+
+        <section id="api" class="panel api-panel">
+          <p class="eyebrow">Data Notice</p>
+          <h2>경쟁 키워드 데이터 상태</h2>
+          <div class="api-state">
+            <span id="api-dot"></span>
+            <strong id="competitor-api-title">연동 준비</strong>
+          </div>
+          <p id="competitor-api-copy">
+            현재 화면은 경쟁 키워드 모니터링 구조를 확인하는 페이지입니다. 실제 순위와 입찰가는 네이버 지면별 순위 수집 백엔드 또는 서드파티 모니터링 API가 연결되면 교체됩니다.
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <script src="./competitor-keywords.js"></script>
+  </body>
+</html>
