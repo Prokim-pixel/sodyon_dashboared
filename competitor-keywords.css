@@ -1,0 +1,88 @@
+.competitor-keyword-grid,
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.strategy-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.competitor-keyword-card,
+.strategy-card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.competitor-keyword-card h3,
+.strategy-card h3 {
+  margin-bottom: 14px;
+}
+
+.strategy-card p {
+  color: #43534c;
+  line-height: 1.65;
+}
+
+.strategy-card small,
+.competitor-keyword-card small {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.mini-table {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.mini-table div {
+  display: grid;
+  grid-template-columns: 1.15fr 0.65fr 0.9fr 1.2fr 0.85fr;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  background: #f6faf8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.mini-table strong,
+.mini-table span {
+  min-width: 0;
+  font-size: 12px;
+}
+
+.mini-table span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.competitor-keyword-table {
+  min-width: 1120px;
+}
+
+@media (max-width: 1180px) {
+  .competitor-keyword-grid,
+  .strategy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .competitor-keyword-grid,
+  .strategy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-table div {
+    grid-template-columns: 1fr 1fr;
+  }
+}
