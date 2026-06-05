@@ -1,211 +1,57 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>소디온 네이버 스마트스토어 광고 성과 대시보드</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <main class="layout">
-      <aside class="sidebar" aria-label="소디온 광고 성과 메뉴">
-        <a class="brand-card" href="#overview">
-          <span class="brand-mark">S</span>
-          <span>
-            <strong>소디온</strong>
-            <small>자사몰 · 네이버 스마트스토어 관제</small>
-          </span>
-        </a>
-        <nav aria-label="분석 섹션">
-          <a href="#overview" class="active">성과 요약</a>
-          <a href="./competitor-keywords.html">경쟁입찰 페이지</a>
-          <a href="#owned">판매채널</a>
-          <a href="#channels">유입 기여도</a>
-          <a href="#placements">광고 영역</a>
-          <a href="#keywords">키워드 성과</a>
-          <a href="#bids">입찰·순위</a>
-          <a href="#competitors">경쟁 DA</a>
-          <a href="#diagnosis">진단</a>
-          <a href="#api">API 연동</a>
-        </nav>
-        <section class="sidebar-panel">
-          <span>리포트 기준</span>
-          <strong id="report-range">-</strong>
-          <p>자사몰, 스마트스토어, 네이버 광고, 메타/네이버 DA 소재 모니터링 통합</p>
-        </section>
-      </aside>
-
-      <section class="content">
-        <header id="overview" class="hero">
-          <div>
-            <p class="eyebrow">SODION · REAL-TIME COMMERCE PERFORMANCE ROOM</p>
-            <h1>소디온 광고 유입·입찰·경쟁 소재 관제 대시보드</h1>
-            <p class="intro">
-              자사몰과 네이버 스마트스토어의 광고 유입 기여도, 지면별 광고 성과, 키워드 입찰가와 노출 순위, 경쟁 브랜드 DA 소재 변화를 한 화면에서 확인합니다.
-            </p>
-            <div class="link-row" aria-label="소디온 판매 채널 링크">
-              <a href="https://hlbgenexmall.co.kr" target="_blank" rel="noreferrer">소디온 자사몰</a>
-              <a href="https://smartstore.naver.com/hlbgenex" target="_blank" rel="noreferrer">소디온 네이버 스토어</a>
-            </div>
-          </div>
-          <div class="sync-card" aria-live="polite">
-            <strong id="sync-label">연동 확인 중</strong>
-            <span id="sync-detail">데이터를 불러오는 중입니다.</span>
-          </div>
-        </header>
-
-        <section class="kpi-grid" aria-label="핵심 성과 지표" id="summary-cards"></section>
-        <section class="metric-strip" aria-label="광고 세부 지표" id="metric-cards"></section>
-
-        <section id="owned" class="section-block">
-          <div class="section-title">
-            <div>
-              <p class="eyebrow">Owned Commerce Tracking</p>
-              <h2>판매채널별 실시간 유입 추적</h2>
-            </div>
-            <span class="pill" id="tracking-pulse">실시간 수집 대기</span>
-          </div>
-          <div id="owned-channel-cards" class="owned-grid"></div>
-        </section>
-
-        <section id="channels" class="split-section">
-          <article class="panel">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow">Attribution by Inflow Channel</p>
-                <h2>광고 유입 채널별 기여도</h2>
-              </div>
-              <select id="channel-metric" aria-label="채널 지표 선택">
-                <option value="revenue">전환 매출액</option>
-                <option value="clicks">클릭수</option>
-                <option value="conversions">전환수</option>
-                <option value="sessions">세션수</option>
-              </select>
-            </div>
-            <div id="channel-bars" class="bar-list"></div>
-          </article>
-
-          <article id="trend" class="panel">
-            <div class="panel-head">
-              <div>
-                <p class="eyebrow">Store Center Sales</p>
-                <h2>스토어센터 매출 흐름</h2>
-              </div>
-              <span class="pill">최근 14일</span>
-            </div>
-            <div class="chart-shell">
-              <svg id="sales-chart" role="img" aria-label="최근 일별 매출 흐름"></svg>
-            </div>
-          </article>
-        </section>
-
-        <section id="placements" class="section-block">
-          <div class="section-title">
-            <div>
-              <p class="eyebrow">Ad Placement Dashboard</p>
-              <h2>광고 영역별 성과</h2>
-            </div>
-            <div class="legend">
-              <span><i class="good"></i>효율 유지</span>
-              <span><i class="watch"></i>조정 필요</span>
-              <span><i class="bad"></i>개선 우선</span>
-            </div>
-          </div>
-          <div id="placement-cards" class="placement-grid"></div>
-        </section>
-
-        <section id="keywords" class="panel">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">Keyword Performance</p>
-              <h2>키워드 성과 테이블</h2>
-            </div>
-            <div class="segmented" role="group" aria-label="키워드 보기 선택">
-              <button type="button" class="active" data-filter="all">전체</button>
-              <button type="button" data-filter="scale">확장</button>
-              <button type="button" data-filter="watch">관찰</button>
-              <button type="button" data-filter="bad">점검</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>키워드</th>
-                  <th>노출</th>
-                  <th>클릭</th>
-                  <th>소진비용</th>
-                  <th>전환수</th>
-                  <th>전환매출</th>
-                  <th>ROAS</th>
-                  <th>판단</th>
-                </tr>
-              </thead>
-              <tbody id="keyword-rows"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="bids" class="panel">
-          <div class="panel-head">
-            <div>
-              <p class="eyebrow">Live Bid & Rank Monitor</p>
-              <h2>키워드 입찰가·지면별 순위</h2>
-            </div>
-            <span class="pill" id="bid-updated-at">순위 갱신 대기</span>
-          </div>
-          <div class="table-wrap">
-            <table class="bid-table">
-              <thead>
-                <tr>
-                  <th>키워드</th>
-                  <th>권장 입찰가</th>
-                  <th>평균 CPC</th>
-                  <th>파워링크</th>
-                  <th>쇼핑검색</th>
-                  <th>네이버플러스</th>
-                  <th>경쟁 강도</th>
-                  <th>액션</th>
-                </tr>
-              </thead>
-              <tbody id="bid-rows"></tbody>
-            </table>
-          </div>
-        </section>
-
-        <section id="competitors" class="section-block">
-          <div class="section-title">
-            <div>
-              <p class="eyebrow">Competitor DA Creative Monitor</p>
-              <h2>경쟁사 메타·네이버 DA 소재</h2>
-            </div>
-            <span class="pill">뉴트리원 · 그레인온 · 이영애의건강미식</span>
-          </div>
-          <div id="competitor-cards" class="competitor-grid"></div>
-        </section>
-
-        <section id="diagnosis" class="split-section diagnosis">
-          <article class="panel">
-            <p class="eyebrow">Campaign Diagnosis</p>
-            <h2>운영 진단</h2>
-            <ul id="diagnosis-list" class="insight-list"></ul>
-          </article>
-          <article id="api" class="panel api-panel">
-            <p class="eyebrow">API Connection</p>
-            <h2>실시간 연동 상태</h2>
-            <div class="api-state">
-              <span id="api-dot"></span>
-              <strong id="api-title">연동 준비</strong>
-            </div>
-            <p id="api-copy">
-              자사몰 스크립트, 스마트스토어 성과, 네이버 검색광고, 메타 광고 라이브러리, 네이버 DA 모니터링 API를 서버에서 통합하면 이 화면이 자동 갱신됩니다.
-            </p>
-            <button id="reload-data" type="button">데이터 새로고침</button>
-          </article>
-        </section>
-      </section>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소디온 실시간 광고 성과 리포트</title>
+  <style>
+    :root{--ink:#17231f;--muted:#65746f;--bg:#edf4f0;--panel:#fff;--line:#d9e4df;--green:#0b7b55;--teal:#218f8b;--amber:#bb7419;--red:#b84d4a;--shadow:0 18px 45px rgba(20,39,32,.08)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:var(--bg);font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif} button,select{font:inherit}
+    .shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}.side{position:sticky;top:0;height:100vh;padding:26px 18px;border-right:1px solid var(--line);background:rgba(248,251,249,.92);backdrop-filter:blur(14px)}
+    .brand{display:flex;gap:12px;align-items:center;min-height:76px;padding:14px;color:inherit;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}.mark{display:grid;place-items:center;width:46px;height:46px;color:#fff;font-size:25px;font-weight:900;background:linear-gradient(135deg,var(--green),var(--teal));border-radius:8px}.brand strong,.brand small{display:block}.brand small{margin-top:3px;color:var(--muted);font-size:13px}
+    nav{display:grid;gap:6px;margin-top:24px}nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:#5f6d68;font-weight:800;text-decoration:none;border-radius:8px}nav a:hover,nav a.active{color:var(--green);background:#e0f0e9}.side-card{position:absolute;right:18px;bottom:22px;left:18px;padding:18px;background:#edf7f2;border:1px solid #cfe0d8;border-radius:8px}.side-card span,.eyebrow{color:var(--green);font-size:12px;font-weight:900;letter-spacing:0;text-transform:uppercase}.side-card strong{display:block;margin-top:8px;font-size:17px}.side-card p{margin:12px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+    main{min-width:0;padding:34px 42px 56px}.top{display:grid;grid-template-columns:minmax(0,1fr)320px;gap:28px;align-items:start}h1,h2,h3,p{margin-top:0}h1{max-width:900px;margin-bottom:18px;font-size:clamp(42px,5.6vw,72px);line-height:1.04}h2{margin-bottom:0;font-size:24px}h3{margin-bottom:10px;font-size:18px}.lead{max-width:880px;color:var(--muted);font-size:18px;line-height:1.75}
+    .status,.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}.status{min-height:170px;padding:20px}.status strong{display:block;margin-top:14px;font-size:20px}.status p{margin:8px 0 0;color:var(--muted);line-height:1.55}.badge,.pill{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;font-size:12px;font-weight:900;border-radius:999px}.badge.live{color:#fff;background:var(--green)}.badge.warn{color:#5e3b09;background:#ffedca}.badge.error{color:#fff;background:var(--red)}.badge.neutral,.pill{color:var(--green);background:#e5f3ee}
+    .panel{margin-top:26px;padding:24px}.head{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}.row{display:inline-flex;gap:8px;align-items:center}.refresh,.tabs button,select{min-height:38px;border:1px solid var(--line);border-radius:8px;background:#fff}.refresh{width:42px;color:var(--green);font-size:20px;font-weight:900;cursor:pointer}.tabs{display:inline-flex;gap:4px;padding:4px;background:#edf4f0;border-radius:8px}.tabs button{padding:0 13px;color:var(--muted);font-weight:900;cursor:pointer}.tabs button.active{color:#fff;background:var(--green);border-color:var(--green)}select{padding:0 12px;color:var(--ink);font-weight:800}.updated{color:var(--muted);font-size:13px;font-weight:800}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.period,.owned,.place,.action,.creative,.insight{min-width:0;padding:18px;background:#f8faf8;border:1px solid var(--line);border-radius:8px}.card span,.period span,.owned span,.place span,.action span,.creative span{display:block;color:var(--muted);font-size:13px;font-weight:800}.card strong{display:block;margin-top:10px;font-size:28px;line-height:1.05}.card small,.period small,.owned small{display:block;margin-top:9px;color:var(--muted);line-height:1.45}.good{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}.insight{line-height:1.55}.periods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.period strong{display:block;margin:8px 0 6px;font-size:24px}
+    .two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}.owned-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.owned strong,.place strong{display:block;margin-top:8px;font-size:22px}.bars{display:grid;gap:12px}.bar-row{display:grid;gap:7px}.bar-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;font-weight:800}.track{height:12px;overflow:hidden;background:#e4ece8;border-radius:999px}.fill{height:100%;background:linear-gradient(90deg,var(--green),var(--teal))}.chart{width:100%;height:310px}
+    .table{overflow-x:auto}table{width:100%;min-width:920px;border-collapse:collapse}th,td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px;text-transform:uppercase}td{font-size:14px;font-weight:750}.kw{color:var(--ink);font-weight:900}.places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.place dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:16px 0 0}.place dt{color:var(--muted);font-size:12px}.place dd{margin:2px 0 0;font-weight:900}.link{color:var(--green);font-size:14px;font-weight:900;text-decoration:none}.actions,.creatives{display:grid;gap:12px}.action strong,.creative strong{display:block;margin-top:7px;font-size:18px}.action p,.creative p,.api p{margin:8px 0 0;color:var(--muted);line-height:1.55}.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.checks span{padding:9px 11px;color:var(--green);font-size:12px;font-weight:900;background:#e5f3ee;border-radius:999px}
+    @media(max-width:1180px){.shell{grid-template-columns:1fr}.side{position:static;height:auto}.side-card{position:static;margin-top:20px}nav{grid-template-columns:repeat(4,minmax(0,1fr))}.top,.two{grid-template-columns:1fr}.kpis,.places{grid-template-columns:repeat(2,minmax(0,1fr))}.periods{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){main{padding:24px 16px 42px}.side{padding:18px 14px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:40px}.head,.row{align-items:flex-start;flex-direction:column}.kpis,.insights,.periods,.owned-grid,.places{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <a class="brand" href="#top"><span class="mark">S</span><span><strong>소디온</strong><small>실시간 광고 성과 리포트</small></span></a>
+      <nav><a class="active" href="#summary">요약</a><a href="#periods">기간별 성과</a><a href="#channels">채널 기여도</a><a href="#keywords">키워드 성과</a><a href="#placements">지면 성과</a><a href="#competitors">경쟁사</a><a href="#actions">실행 액션</a><a href="#api">API 상태</a></nav>
+      <div class="side-card"><span>리포트 기준</span><strong id="range">불러오는 중</strong><p>네이버 검색광고, 스마트스토어, 자사몰 유입을 한 화면에서 점검합니다.</p></div>
+    </aside>
+    <main id="top">
+      <header class="top"><div><p class="eyebrow">SODION REAL-TIME PERFORMANCE REPORT</p><h1>실시간 광고 성과를 한 번에 보는 소디온 리포트</h1><p class="lead">매출, 광고비, ROAS, 채널별 기여도, 키워드 순위, 경쟁사 입찰 신호, 오늘의 실행 액션을 한 화면에서 확인하도록 구성했습니다.</p></div><section class="status"><span id="badge" class="badge neutral">연동 확인 중</span><strong id="syncTitle">데이터를 불러오고 있습니다</strong><p id="syncDetail">Netlify 함수와 네이버 검색광고 API 상태를 확인 중입니다.</p></section></header>
+      <section id="summary" class="panel"><div class="head"><div><p class="eyebrow">Executive Summary</p><h2>핵심 성과 요약</h2></div><div class="row"><button class="refresh" id="refresh" type="button">↻</button><span class="updated" id="updated">-</span></div></div><div class="kpis" id="kpis"></div><div class="insights" id="insights"></div></section>
+      <section id="periods" class="panel"><div class="head"><div><p class="eyebrow">Timeframe</p><h2>실시간·일별·주간·월간·연간 누적</h2></div><span class="pill">ROAS 최소 기준 280%</span></div><div class="periods" id="periodGrid"></div></section>
+      <section id="channels" class="two"><section class="panel"><div class="head"><div><p class="eyebrow">Attribution</p><h2>자사몰·스토어센터 채널 기여도</h2></div><select id="metric"><option value="revenue">매출</option><option value="sessions">유입</option><option value="conversions">전환</option><option value="clicks">클릭</option></select></div><div class="owned-grid" id="owned"></div><div class="bars" id="bars"></div></section><section class="panel"><div class="head"><div><p class="eyebrow">Trend</p><h2>최근 14일 성과 흐름</h2></div><span class="pill">매출 기준</span></div><svg id="chart" class="chart" role="img"></svg></section></section>
+      <section id="keywords" class="panel"><div class="head"><div><p class="eyebrow">Keyword Control</p><h2>키워드별 성과와 PC·모바일 노출 순위</h2></div><div class="tabs"><button class="active" data-filter="all">전체</button><button data-filter="core">핵심</button><button data-filter="expand">확장</button><button data-filter="watch">관리</button></div></div><div class="table"><table><thead><tr><th>키워드</th><th>구분</th><th>지면</th><th>PC</th><th>MO</th><th>광고비</th><th>매출</th><th>ROAS</th><th>판단</th></tr></thead><tbody id="keywordRows"></tbody></table></div></section>
+      <section id="placements" class="panel"><div class="head"><div><p class="eyebrow">Placement</p><h2>파워링크·쇼핑검색·네이버플러스·성과형 디스플레이</h2></div><span class="pill">지면별 효율 확인</span></div><div class="places" id="places"></div></section>
+      <section id="competitors" class="panel"><div class="head"><div><p class="eyebrow">Competitor Signal</p><h2>경쟁사 키워드·순위·예상 입찰가</h2></div><a class="link" href="./competitor-keywords.html">경쟁입찰 상세 보기</a></div><div class="table"><table><thead><tr><th>브랜드</th><th>키워드</th><th>지면</th><th>PC</th><th>MO</th><th>예상 입찰가</th><th>소디온 대응</th></tr></thead><tbody id="competitorsRows"></tbody></table></div></section>
+      <section id="actions" class="two"><section class="panel"><div class="head"><div><p class="eyebrow">ROAS Guard</p><h2>오늘의 입찰 액션</h2></div><span class="pill">최소 280%</span></div><div class="actions" id="actionsList"></div></section><section class="panel"><div class="head"><div><p class="eyebrow">Display Creative</p><h2>성과형 디스플레이 소재</h2></div><span class="pill">캠페인별</span></div><div class="creatives" id="creatives"></div></section></section>
+      <section id="api" class="panel api"><div class="head"><div><p class="eyebrow">API Connection</p><h2>실시간 연동 상태</h2></div><span class="pill" id="source">확인 중</span></div><p id="apiMessage">네이버 검색광고 API와 Netlify 환경변수 상태를 확인합니다.</p><div class="checks"><span>NAVER_CUSTOMER_ID</span><span>NAVER_ACCESS_LICENSE</span><span>NAVER_SECRET_KEY</span><span>Netlify Functions</span></div></section>
     </main>
-
-    <script src="./app.js"></script>
-  </body>
+  </div>
+  <script>
+    const won=new Intl.NumberFormat('ko-KR',{style:'currency',currency:'KRW',maximumFractionDigits:0}); const num=new Intl.NumberFormat('ko-KR'); const pct=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1});
+    const fallback={source:'sample',updatedAt:new Date().toISOString(),range:{from:'2026-06-01',to:'2026-06-05'},summary:{storeRevenue:186400000,adRevenue:94280000,adSpend:24750000,roas:3.81,impressions:984200,clicks:31940,ctr:3.25,conversions:1628,cvr:5.1,averageOrderValue:57900},periodPerformance:[{label:'실시간',revenue:1240000,adSpend:318000,roas:3.9,note:'최근 60분'},{label:'일별',revenue:10040000,adSpend:2640000,roas:3.8,note:'오늘 누적'},{label:'주간',revenue:61200000,adSpend:15800000,roas:3.87,note:'최근 7일'},{label:'월간',revenue:186400000,adSpend:24750000,roas:3.81,note:'이번 달'},{label:'연간 누적',revenue:1248000000,adSpend:326000000,roas:3.83,note:'2026 YTD'}],ownedChannels:[{name:'소디온 자사몰',sessions:18420,adSessions:12680,conversionRate:4.7,revenue:68400000,topSource:'네이버 파워링크',tracking:'UTM + GA4 + 서버 이벤트'},{name:'네이버 스마트스토어',sessions:24510,adSessions:19260,conversionRate:5.8,revenue:118000000,topSource:'쇼핑검색광고',tracking:'네이버 성과 리포트 + 광고 클릭 로그'}],channels:[{name:'쇼핑검색광고',target:'smartstore',revenue:41360000,clicks:11420,conversions:604,sessions:12640},{name:'파워링크',target:'ownedMall',revenue:13980000,clicks:1980,conversions:129,sessions:2360},{name:'브랜드검색',target:'all',revenue:18750000,clicks:2240,conversions:188,sessions:2510},{name:'네이버플러스 지면',target:'smartstore',revenue:11860000,clicks:2960,conversions:156,sessions:3210},{name:'성과형 디스플레이',target:'ownedMall',revenue:9120000,clicks:1780,conversions:102,sessions:2140}],dailySales:['05-22','05-23','05-24','05-25','05-26','05-27','05-28','05-29','05-30','05-31','06-01','06-02','06-03','06-04'].map((d,i)=>({date:d,revenue:[771,836,804,892,921,978,1004,966,1048,1120,946,1098,1184,1232][i]*10000})),keywords:[{keyword:'소디온',type:'핵심',surface:'파워링크',pcRank:1,mobileRank:1,spend:2480000,revenue:14830000,intent:'core'},{keyword:'소디온 스마트스토어',type:'핵심',surface:'쇼핑검색',pcRank:1,mobileRank:2,spend:1320000,revenue:11170000,intent:'core'},{keyword:'저당 소스',type:'확장',surface:'쇼핑검색',pcRank:3,mobileRank:4,spend:5210000,revenue:12690000,intent:'expand'},{keyword:'건강한 양념',type:'확장',surface:'네이버플러스',pcRank:4,mobileRank:3,spend:3980000,revenue:7640000,intent:'watch'},{keyword:'다이어트 소스',type:'관리',surface:'쇼핑검색',pcRank:6,mobileRank:7,spend:7420000,revenue:10320000,intent:'watch'},{keyword:'샐러드 드레싱',type:'확장',surface:'쇼핑검색',pcRank:2,mobileRank:2,spend:2290000,revenue:8240000,intent:'expand'}],placements:[{name:'쇼핑검색광고',status:'good',impressions:612000,clicks:20950,ctr:3.42,cvr:5.8,spend:18480000,roas:4.12},{name:'파워링크',status:'watch',impressions:171000,clicks:5240,ctr:3.06,cvr:3.1,spend:2580000,roas:2.08},{name:'네이버플러스 지면',status:'good',impressions:98400,clicks:3410,ctr:3.47,cvr:4.9,spend:2860000,roas:4.15},{name:'성과형 디스플레이',status:'watch',impressions:102800,clicks:2340,ctr:2.28,cvr:2.7,spend:830000,roas:2.82}],competitorKeywords:[{brand:'뉴트리원',keyword:'저당 소스',surface:'쇼핑검색',pcRank:2,mobileRank:3,estimatedBid:1900,response:'모바일 3위권 방어, 원료 신뢰 카피 강화'},{brand:'뉴트리원',keyword:'건강한 소스',surface:'파워링크',pcRank:3,mobileRank:4,estimatedBid:1640,response:'자사몰 파워링크로 콘텐츠형 랜딩 연결'},{brand:'그레인온',keyword:'식단관리 소스',surface:'네이버플러스',pcRank:5,mobileRank:4,estimatedBid:1420,response:'저비용 확장 키워드로 장바구니 유입 확보'},{brand:'이영애의건강미식',keyword:'건강한 양념',surface:'쇼핑검색',pcRank:2,mobileRank:2,estimatedBid:2120,response:'가격 혜택보다 성분 차별화 문구 테스트'}],displayPerformance:[{campaign:'소디온 리타겟팅',creative:'구매혜택 배지형',media:'네이버 패밀리 매체',revenue:6320000,roas:4.6,verdict:'증액'},{campaign:'신규고객 유입',creative:'제품 컷 + 저당 카피',media:'스마트채널',revenue:5840000,roas:2.9,verdict:'유지'},{campaign:'메타 리마케팅',creative:'리뷰 강조형',media:'Instagram Feed',revenue:2140000,roas:2.1,verdict:'교체'}]};
+    let data=fallback,filter='all',metric='revenue'; const $=id=>document.getElementById(id); const fw=v=>won.format(Number(v||0)); const fr=v=>`${pct.format(Number(v||0)*100)}%`; const tone=v=>Number(v||0)>=2.8?'good':Number(v||0)>=2.2?'warn':'bad';
+    function status(p){const b=$('badge'),m=p.message||'';$('source').textContent=p.source||'sample';b.className='badge neutral'; if(p.source==='naver-live'||p.source==='api'){b.className='badge live';b.textContent='실시간 연동';$('syncTitle').textContent='네이버 API 실시간 데이터 반영 중';$('syncDetail').textContent='검색광고 API 성과를 기준으로 리포트를 갱신합니다.';$('apiMessage').textContent='API 연동이 정상입니다.';return} if(/invalid-signature|Invalid Signature/i.test(m)){b.className='badge error';b.textContent='API 인증 오류';$('syncTitle').textContent='네이버 API 서명값 확인 필요';$('syncDetail').textContent='라이선스와 비밀키 조합 또는 복사값을 확인해야 합니다.';$('apiMessage').textContent=m;return} if(p.source==='setup-needed'){b.className='badge warn';b.textContent='연동 대기';$('syncTitle').textContent='환경변수 또는 권한 확인 필요';$('syncDetail').textContent=m||'Netlify 환경변수와 네이버 API 권한 확인이 필요합니다.';$('apiMessage').textContent=$('syncDetail').textContent;return} b.textContent='샘플 리포트';$('syncTitle').textContent='예시 데이터로 화면 구성 확인 중';$('syncDetail').textContent='API 연동 전까지는 리포트 구조 확인용 데이터가 표시됩니다.';$('apiMessage').textContent='실시간 전환을 위해 Netlify 환경변수와 네이버 API 권한을 연결하세요.'}
+    function render(){const s=data.summary||{};$('range').textContent=`${data.range.from} ~ ${data.range.to}`;$('updated').textContent=`갱신 ${new Date(data.updatedAt||Date.now()).toLocaleString('ko-KR')}`;$('kpis').innerHTML=[['총 매출',fw(s.storeRevenue||s.adRevenue),'자사몰·스토어 통합 기준'],['광고 매출',fw(s.adRevenue),'광고 유입 전환 매출'],['광고비',fw(s.adSpend),'검색광고·디스플레이 합산'],['ROAS',fr(s.roas),'최소 기준 280%',tone(s.roas)],['노출',num.format(s.impressions||0),'전체 광고 노출'],['클릭',num.format(s.clicks||0),`CTR ${pct.format(s.ctr||0)}%`],['전환',num.format(s.conversions||0),`CVR ${pct.format(s.cvr||0)}%`],['객단가',fw(s.averageOrderValue),'전환 1건당 평균']].map(([a,b,c,d])=>`<article class="card"><span>${a}</span><strong class="${d||''}">${b}</strong><small>${c}</small></article>`).join('');$('insights').innerHTML=[`현재 ROAS는 <strong class="${tone(s.roas)}">${fr(s.roas)}</strong>입니다.`,`클릭 ${num.format(s.clicks||0)}건 중 전환 ${num.format(s.conversions||0)}건이 발생했습니다.`,`다음 액션은 저효율 키워드 감액, 고효율 키워드 증액, 경쟁사 고입찰 키워드 관찰입니다.`].map(x=>`<article class="insight">${x}</article>`).join('');$('periodGrid').innerHTML=(data.periodPerformance||fallback.periodPerformance).map(x=>`<article class="period"><span>${x.label}</span><strong class="${tone(x.roas)}">${fr(x.roas)}</strong><small>${x.note}</small><small>매출 ${fw(x.revenue)} · 광고비 ${fw(x.adSpend)}</small></article>`).join('');renderChannels();renderChart();renderKeywords();renderPlaces();renderCompetitors();renderActions();status(data)}
+    function renderChannels(){$('owned').innerHTML=(data.ownedChannels||fallback.ownedChannels).map(x=>`<article class="owned"><span>${x.name}</span><strong>${fw(x.revenue)}</strong><small>광고 유입 ${num.format(x.adSessions||x.sessions||0)} · 전환율 ${pct.format(x.conversionRate||0)}%</small><small>${x.topSource||'채널 수집 대기'} · ${x.tracking||'트래킹 연결 대기'}</small></article>`).join('');const rows=data.channels||fallback.channels,max=Math.max(...rows.map(x=>Number(x[metric]||0)),1);$('bars').innerHTML=rows.map(x=>{const v=Number(x[metric]||0),w=Math.max(v/max*100,3),d=metric==='revenue'?fw(v):num.format(v);return`<div class="bar-row"><div class="bar-meta"><span>${x.name}</span><strong>${d}</strong></div><div class="track"><div class="fill" style="width:${w}%"></div></div></div>`}).join('')}
+    function renderChart(){const rows=data.dailySales||fallback.dailySales,svg=$('chart'),W=720,H=300,P=34,max=Math.max(...rows.map(r=>r.revenue),1),pts=rows.map((r,i)=>({...r,x:P+i*(W-P*2)/Math.max(rows.length-1,1),y:H-P-r.revenue/max*(H-P*2)})),path=pts.map((p,i)=>`${i?'L':'M'} ${p.x} ${p.y}`).join(' '),area=`${path} L ${pts.at(-1).x} ${H-P} L ${pts[0].x} ${H-P} Z`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<path d="${area}" fill="rgba(33,143,139,.13)"></path><path d="${path}" fill="none" stroke="#0b7b55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5" fill="#fff" stroke="#0b7b55" stroke-width="3"></circle><text x="${p.x}" y="${H-8}" text-anchor="middle" font-size="12" fill="#66746f">${p.date}</text>`).join('')}`}
+    function renderKeywords(){const rows=(data.keywords||fallback.keywords).filter(x=>filter==='all'||x.intent===filter);$('keywordRows').innerHTML=rows.map(x=>{const r=Number(x.revenue||0)/Math.max(Number(x.spend||0),1),d=r>=3.5?'증액 후보':r>=2.8?'유지':'감액·문구 개선';return`<tr><td class="kw">${x.keyword}</td><td>${x.type}</td><td>${x.surface||'검색광고'}</td><td>${x.pcRank}위</td><td>${x.mobileRank}위</td><td>${fw(x.spend)}</td><td>${fw(x.revenue)}</td><td class="${tone(r)}">${fr(r)}</td><td>${d}</td></tr>`}).join('')}
+    function renderPlaces(){$('places').innerHTML=(data.placements||fallback.placements).map(x=>`<article class="place"><span>${x.name}</span><strong class="${tone(x.roas)}">${fr(x.roas)}</strong><dl><div><dt>노출</dt><dd>${num.format(x.impressions||0)}</dd></div><div><dt>클릭</dt><dd>${num.format(x.clicks||0)}</dd></div><div><dt>CTR</dt><dd>${pct.format(x.ctr||0)}%</dd></div><div><dt>CVR</dt><dd>${pct.format(x.cvr||0)}%</dd></div><div><dt>광고비</dt><dd>${fw(x.spend)}</dd></div><div><dt>상태</dt><dd>${x.status==='good'?'효율':'관찰'}</dd></div></dl></article>`).join('')}
+    function renderCompetitors(){const rows=data.competitorKeywords||fallback.competitorKeywords;$('competitorsRows').innerHTML=rows.map(x=>`<tr><td>${x.brand}</td><td class="kw">${x.keyword}</td><td>${x.surface}</td><td>${x.pcRank}위</td><td>${x.mobileRank}위</td><td>${fw(x.estimatedBid)}</td><td>${x.response}</td></tr>`).join('')}
+    function renderActions(){const actions=(data.keywords||fallback.keywords).slice(0,4).map(x=>{const r=x.revenue/Math.max(x.spend,1);return r>=3.5?['증액',`${x.keyword} 증액 후보`,`${x.surface} ${x.mobileRank}위입니다. ROAS가 높아 모바일 2~3위권 유지를 검토합니다.`]:r>=2.8?['유지',`${x.keyword} 유지`,'최소 기준은 충족합니다. 순위 변동과 경쟁사 입찰가만 관찰합니다.']:['감액',`${x.keyword} 감액 필요`,'ROAS 280% 미만입니다. 입찰가를 낮추고 소재·상품명 문구를 교체합니다.']});$('actionsList').innerHTML=actions.map(x=>`<article class="action"><span>${x[0]}</span><strong>${x[1]}</strong><p>${x[2]}</p></article>`).join('');$('creatives').innerHTML=(data.displayPerformance||fallback.displayPerformance).map(x=>`<article class="creative"><span>${x.campaign} · ${x.media}</span><strong>${x.creative}</strong><p>ROAS ${fr(x.roas)} · 매출 ${fw(x.revenue)} · 판단 ${x.verdict}</p></article>`).join('')}
+    async function load(){try{const res=await fetch(`/api/sodion-performance?t=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error(`Netlify 함수 응답 오류 ${res.status}`);const payload=await res.json();data={...fallback,...payload}}catch(e){data={...fallback,source:'setup-needed',message:`리포트 데이터를 불러오지 못했습니다. ${e.message}`,updatedAt:new Date().toISOString()}}render()}
+    document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');filter=b.dataset.filter;renderKeywords()}));document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));$('metric').addEventListener('change',e=>{metric=e.target.value;renderChannels()});$('refresh').addEventListener('click',load);load();setInterval(load,60000);
+  </script>
+</body>
 </html>
